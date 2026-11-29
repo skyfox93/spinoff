@@ -22,7 +22,7 @@ class Api::V1::UsersController < ApplicationController
       else
         @users = User.all
       end
-      render json: @users, status: ok
+      render json: @users, status: :ok
   end
 
   def search
@@ -48,7 +48,10 @@ class Api::V1::UsersController < ApplicationController
     limit = params[:limit]
     offset = params[:offset]
     @photos=@user.photos_owned.order(created_at: :desc).offset(offset).limit(limit)
-    render json: {user: @user ,photos: @photos}, serializer: ProfileSerializer
+    render json: {
+      user: UserSerializer.new(@user),
+      photos: ActiveModelSerializers::SerializableResource.new(@photos)
+    }
   end
 
   def following

@@ -11,6 +11,11 @@ class Api::V1::FriendshipsController < ApplicationController
   end
 
 
+  def get_requests
+    @user = User.find(params[:user_id])
+    render json: @user.wannabe_followers
+  end
+
   def accept
     id1=friend_params[:follower_id]
     id2=params[:user_id]

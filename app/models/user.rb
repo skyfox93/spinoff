@@ -26,5 +26,26 @@ mount_base64_uploader :avatar, AvatarUploader
       END AS follows_you")
     }
 
+  # users whose follow request from this user has been accepted
+  def really_following
+    User.joins(:followers).where(friendships: { follower_id: id, accepted: true })
+  end
+
+  # users who have requested to follow this user but have not been accepted
+  def wannabe_followers
+    User.joins(:following).where(friendships: { followee_id: id, accepted: [false, nil] })
+  end
+
+  # photos owned (originals posted, or spinoffs of their originals) by followed users, newest first
+  def feed
+    ids = really_following.pluck(:id)
+    Photo.add_spinoff_counts(
+      Photo.include_relations
+        .where(user_id: ids)
+        .or(Photo.include_relations.where(photo_id: Photo.where(user_id: ids, photo_id: nil).select(:id)))
+        .newest
+    )
+  end
+
 
 end

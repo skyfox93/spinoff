@@ -1,9 +1,10 @@
+# CLOUDINARY_URL, when set, takes precedence over these values.
 development:
   cloud_name: skycloud4eva
-  api_key: ENV['CLOUDINARY_KEY']
-  api_secret: ENV['CLOUDINARY_SECRET']
+  api_key: <%= ENV['CLOUDINARY_KEY'] %>
+  api_secret: <%= ENV['CLOUDINARY_SECRET'] %>
 
 production:
   cloud_name: skycloud4eva
-  api_key: ENV['CLOUDINARY_KEY']
-  api_secret: ENV['CLOUDINARY_KEY']
+  api_key: <%= ENV['CLOUDINARY_KEY'] %>
+  api_secret: <%= ENV['CLOUDINARY_SECRET'] %>

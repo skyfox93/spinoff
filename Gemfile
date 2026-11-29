@@ -13,7 +13,6 @@ gem 'active_model_serializers', '~> 0.10.14'
 gem 'carrierwave', '~> 2.2'
 gem 'carrierwave-base64', '~> 2.11'
 gem 'cloudinary'
-gem 'dotenv-rails'
 gem 'jwt'
 # Rails 7.1's JSON encoder passes quirks_mode, which json 3 removed.
 gem 'json', '~> 2.10'
@@ -25,6 +24,8 @@ gem 'bootsnap', require: false
 gem 'rack-cors'
 
 group :development, :test do
+  # Heroku supplies config vars, so .env loading is only needed locally.
+  gem 'dotenv-rails'
   gem 'debug', platforms: %i[mri windows]
 end
 

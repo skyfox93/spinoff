@@ -15,7 +15,6 @@ class Api::V1::PhotosController < ApplicationController
   
   def create
     @photo = Photo.new(photo_params)
-    @photo.file=params[:file]
     if @photo.save
       render json: @photo, status: :created
     else

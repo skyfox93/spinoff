@@ -1,15 +1,18 @@
 require_relative 'boot'
 
 require "rails"
+# Integer durations (1.hour, 2.days) used in config/environments. The frameworks
+# skipped below used to load this transitively.
+require "active_support/core_ext/integer/time"
 # Pick the frameworks you want:
 require "active_model/railtie"
-require "active_job/railtie"
+# require "active_job/railtie"
 require "active_record/railtie"
-require "active_storage/engine"
+# require "active_storage/engine"
 require "action_controller/railtie"
-require "action_mailer/railtie"
+# require "action_mailer/railtie"
 require "action_view/railtie"
-require "action_cable/engine"
+# require "action_cable/engine"
 # require "sprockets/railtie"
 require "rails/test_unit/railtie"
 

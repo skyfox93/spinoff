@@ -26,3 +26,8 @@
 # Ignore master key for decrypting credentials and more.
 /config/master.key
 .DS_Store
+
+# Leftover frontend deps and local uploads (photos live on Cloudinary)
+/node_modules
+/package-lock.json
+/public/uploads

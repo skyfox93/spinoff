@@ -1,0 +1,7 @@
+# Files Heroku leaves out of the slug. A smaller slug downloads and unpacks
+# faster when an eco dyno wakes up.
+/test
+/log
+/storage
+/README.md
+/mise.toml

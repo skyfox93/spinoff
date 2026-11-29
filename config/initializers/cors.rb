@@ -8,10 +8,12 @@
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
 
-    if Rails.env.development?
+    # FRONTEND_ORIGIN is a comma-separated list of allowed origins, e.g.
+    # "https://spinoff-front-1234.herokuapp.com". Any origin is allowed in development.
+    if Rails.env.development? || Rails.env.test?
       origins '*'
-      else
-        origins ['https://spinoff.herokuapp.com','http://spinoff.herokuapp.com']
+    else
+      origins(*ENV.fetch('FRONTEND_ORIGIN', '').split(',').map(&:strip).reject(&:empty?))
     end
     resource '*',
       headers: :any,
